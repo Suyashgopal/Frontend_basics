@@ -1,0 +1,46 @@
+<!--
+Topic Covered: Web Forms 2.0 (HTML5 new form features)
+Concepts Practiced: new input types (date, number, range, color, url), required, pattern, min/max validation
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Forms 2.0</title>
+</head>
+<body>
+
+    <h1>HTML5 Web Forms</h1>
+
+    <!-- html5 added validation without js -->
+    <form action="#">
+
+        <!-- required means cant submit empty -->
+        <label>Username (required):</label><br>
+        <input type="text" name="user" required><br><br>
+
+        <label>Age (min 18 max 60):</label><br>
+        <input type="number" name="age" min="18" max="60"><br><br>
+
+        <label>Date of birth:</label><br>
+        <input type="date" name="dob"><br><br>
+
+        <label>Pick a color:</label><br>
+        <input type="color" name="color"><br><br>
+
+        <label>Volume:</label><br>
+        <input type="range" name="vol" min="0" max="100"><br><br>
+
+        <label>Website url:</label><br>
+        <input type="url" name="site"><br><br>
+
+        <!-- pattern uses regex, here only 10 digit phone -->
+        <label>Phone (10 digits):</label><br>
+        <input type="text" name="phone" pattern="[0-9]{10}" title="enter 10 digits"><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!--
+Topic Covered: Geolocation
+Concepts Practiced: navigator.geolocation, getCurrentPosition, success and error callback
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Geolocation</title>
+</head>
+<body>
+
+    <h1>Find My Location</h1>
+    <button onclick="getLoc()">Get Location</button>
+    <p id="out"></p>
+
+    <script>
+        function getLoc() {
+            // check if browser supports geolocation
+            if (navigator.geolocation) {
+                // ask browser for position, it will ask user permission
+                navigator.geolocation.getCurrentPosition(ok, fail);
+            } else {
+                document.getElementById("out").innerText = "not supported";
+            }
+        }
+
+        // success callback gets position object
+        function ok(pos) {
+            var lat = pos.coords.latitude;
+            var lon = pos.coords.longitude;
+            document.getElementById("out").innerText = "Lat: " + lat + " , Lon: " + lon;
+        }
+
+        // error callback
+        function fail(err) {
+            document.getElementById("out").innerText = "Error: " + err.message;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!--
+Topic Covered: jQuery Basics
+Concepts Practiced: including jquery from cdn, $(document).ready, selectors, click event, css(), hide/show
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Basics</title>
+    <!-- load jquery from cdn -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h1>jQuery Basics</h1>
+
+    <button id="btn">Click Me</button>
+    <button id="hideBtn">Hide Text</button>
+    <button id="showBtn">Show Text</button>
+    <p id="text">this is some text</p>
+
+    <script>
+        // $ is jquery. wait until page is ready
+        $(document).ready(function () {
+
+            // click event the jquery way
+            $("#btn").click(function () {
+                // change css easily
+                $("#text").css("color", "blue");
+                $("#text").text("text changed by jquery");
+            });
+
+            // hide and show
+            $("#hideBtn").click(function () {
+                $("#text").hide();
+            });
+            $("#showBtn").click(function () {
+                $("#text").show();
+            });
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+/*
+Topic Covered: External CSS file
+Concepts Practiced: this file is linked in 11_css_intro_adding_types.html
+*/
+
+/* this rule comes from external file */
+.external-demo {
+    color: purple;
+    font-weight: bold;
+}

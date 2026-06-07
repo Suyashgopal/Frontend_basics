@@ -1,0 +1,34 @@
+<!--
+Topic Covered: Visibility vs Display
+Concepts Practiced: display:none vs visibility:hidden, difference in space taken
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visibility vs Display</title>
+    <style>
+        .box { background: lightgray; padding: 10px; margin: 5px; }
+
+        /* visibility hidden -> element hidden BUT space still there */
+        .hide1 { visibility: hidden; }
+
+        /* display none -> element gone AND no space left */
+        .hide2 { display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Visibility vs Display</h1>
+
+    <div class="box">Box 1 (normal)</div>
+    <div class="box hide1">Box 2 (visibility hidden - leaves gap)</div>
+    <div class="box">Box 3 (normal)</div>
+    <div class="box hide2">Box 4 (display none - no gap)</div>
+    <div class="box">Box 5 (normal)</div>
+
+    <p>Notice the empty gap where Box 2 was, but no gap for Box 4.</p>
+
+</body>
+</html>

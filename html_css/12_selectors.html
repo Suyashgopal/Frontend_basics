@@ -1,0 +1,59 @@
+<!--
+Topic Covered: Selectors
+Concepts Practiced: element, id, class, group, descendant, child, attribute, pseudo class selectors
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Selectors</title>
+    <style>
+        /* element selector */
+        p { color: gray; }
+
+        /* id selector */
+        #title { color: blue; }
+
+        /* class selector */
+        .red { color: red; }
+
+        /* group selector (same style to many) */
+        h2, h3 { text-decoration: underline; }
+
+        /* descendant selector (p inside div) */
+        div p { font-style: italic; }
+
+        /* attribute selector */
+        input[type="text"] { background: #eee; }
+
+        /* pseudo class - on hover */
+        a:hover { color: orange; }
+
+        /* first child */
+        li:first-child { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1 id="title">Selectors Practice</h1>
+    <h2>Heading two</h2>
+
+    <p>normal paragraph</p>
+    <p class="red">red paragraph (class)</p>
+
+    <div>
+        <p>this p is inside div so italic</p>
+    </div>
+
+    <input type="text" placeholder="text input">
+    <br><br>
+    <a href="#">hover me</a>
+
+    <ul>
+        <li>first item (bold)</li>
+        <li>second item</li>
+    </ul>
+
+</body>
+</html>

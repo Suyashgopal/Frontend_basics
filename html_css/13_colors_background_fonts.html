@@ -1,0 +1,62 @@
+<!--
+Topic Covered: Colors + Background + Fonts
+Concepts Practiced: color names/hex/rgb, background color & image, font-family, font-size, font-weight
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Colors Background Fonts</title>
+    <style>
+        body {
+            /* font for whole page */
+            font-family: Arial, sans-serif;
+        }
+
+        /* different ways to give color */
+        .c1 { color: red; }              /* name */
+        .c2 { color: #00ff00; }          /* hex */
+        .c3 { color: rgb(0, 0, 255); }   /* rgb */
+        .c4 { color: rgba(255,0,0,0.5); }/* rgba with transparency */
+
+        .bg {
+            background-color: lightyellow;
+            padding: 15px;
+        }
+
+        .bgimg {
+            /* background image, online placeholder */
+            background-image: url("https://via.placeholder.com/400x100");
+            color: white;
+            padding: 20px;
+        }
+
+        .bigfont {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .smallfont {
+            font-size: 12px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Colors, Background and Fonts</h1>
+
+    <p class="c1">color name red</p>
+    <p class="c2">hex green</p>
+    <p class="c3">rgb blue</p>
+    <p class="c4">rgba semi transparent red</p>
+
+    <div class="bg">this div has a background color</div>
+    <br>
+    <div class="bgimg">this div has a background image</div>
+
+    <p class="bigfont">Big bold font</p>
+    <p class="smallfont">small italic font</p>
+
+</body>
+</html>

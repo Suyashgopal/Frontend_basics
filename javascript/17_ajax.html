@@ -1,0 +1,44 @@
+<!--
+Topic Covered: AJAX
+Concepts Practiced: XMLHttpRequest (old way before fetch), readyState, status, onreadystatechange
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX with XMLHttpRequest</title>
+</head>
+<body>
+
+    <h1>AJAX (old XMLHttpRequest way)</h1>
+    <button onclick="getData()">Get Data</button>
+    <pre id="out"></pre>
+
+    <script>
+        // AJAX = get data from server without reloading page
+        // this is the old way before fetch existed
+
+        function getData() {
+            let xhr = new XMLHttpRequest();
+
+            // open(method, url)
+            xhr.open("GET", "https://jsonplaceholder.typicode.com/todos/1");
+
+            // runs when state changes
+            xhr.onreadystatechange = function () {
+                // readyState 4 = done, status 200 = ok
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    let data = JSON.parse(xhr.responseText);
+                    document.getElementById("out").innerText =
+                        "Title: " + data.title + "\nCompleted: " + data.completed;
+                }
+            };
+
+            // send the request
+            xhr.send();
+        }
+    </script>
+
+</body>
+</html>

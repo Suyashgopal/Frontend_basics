@@ -1,0 +1,56 @@
+<!--
+Topic Covered: Forms
+Concepts Practiced: input types, label, select, textarea, radio, checkbox, submit button
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+</head>
+<body>
+
+    <h1>Student Registration</h1>
+
+    <!-- action is where data goes, method get/post -->
+    <form action="#" method="post">
+
+        <label>Name:</label><br>
+        <input type="text" name="name" placeholder="enter your name"><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email"><br><br>
+
+        <label>Password:</label><br>
+        <input type="password" name="pass"><br><br>
+
+        <!-- radio buttons need same name to group them -->
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="m"> Male
+        <input type="radio" name="gender" value="f"> Female
+        <br><br>
+
+        <label>Hobbies:</label>
+        <input type="checkbox" name="hobby" value="music"> Music
+        <input type="checkbox" name="hobby" value="sports"> Sports
+        <br><br>
+
+        <label>Course:</label>
+        <select name="course">
+            <option value="bca">BCA</option>
+            <option value="btech">B.Tech</option>
+            <option value="mca">MCA</option>
+        </select>
+        <br><br>
+
+        <label>Address:</label><br>
+        <textarea name="addr" rows="3" cols="25"></textarea><br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+
+    </form>
+
+</body>
+</html>

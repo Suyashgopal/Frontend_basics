@@ -1,0 +1,46 @@
+<!--
+Topic Covered: Media Queries + Responsive Web Design
+Concepts Practiced: viewport meta, media query breakpoints, flexible layout that changes on small screen
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport meta is must for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Page</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        .row { display: flex; flex-wrap: wrap; }
+        .col {
+            background: lightblue;
+            padding: 20px;
+            border: 1px solid #fff;
+            flex: 1;          /* each column shares space equally */
+        }
+
+        /* when screen is 600px or smaller, stack columns */
+        @media (max-width: 600px) {
+            .col {
+                flex: 100%;   /* full width, one below other */
+                background: lightgreen;
+            }
+            h1 { color: red; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Responsive Layout</h1>
+    <p>Resize the browser window to see columns stack on small screen.</p>
+
+    <div class="row">
+        <div class="col">Column 1</div>
+        <div class="col">Column 2</div>
+        <div class="col">Column 3</div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!--
+Topic Covered: Web Storage
+Concepts Practiced: localStorage and sessionStorage, setItem, getItem, removeItem
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Storage</title>
+</head>
+<body>
+
+    <h1>Local Storage Demo</h1>
+
+    <input type="text" id="name" placeholder="enter name">
+    <button onclick="save()">Save</button>
+    <button onclick="show()">Show</button>
+    <button onclick="clearit()">Clear</button>
+
+    <p id="out"></p>
+
+    <script>
+        // localStorage keeps data even after closing tab
+        // sessionStorage clears when tab closed
+
+        function save() {
+            var a = document.getElementById("name").value;
+            // store value with a key
+            localStorage.setItem("username", a);
+            alert("saved");
+        }
+
+        function show() {
+            // get value back using same key
+            var data = localStorage.getItem("username");
+            document.getElementById("out").innerText = "Stored name: " + data;
+        }
+
+        function clearit() {
+            localStorage.removeItem("username");
+            document.getElementById("out").innerText = "cleared";
+        }
+
+        // sessionStorage example (only lasts for the session)
+        sessionStorage.setItem("visited", "yes");
+    </script>
+
+</body>
+</html>

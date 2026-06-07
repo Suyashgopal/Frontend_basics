@@ -1,0 +1,47 @@
+<!--
+Topic Covered: id vs class + Block Elements
+Concepts Practiced: difference between id and class, block vs inline elements, div and span
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>id vs class and block elements</title>
+    <style>
+        /* id selector uses # , should be unique on page */
+        #main {
+            color: blue;
+        }
+        /* class selector uses . , can be reused many times */
+        .note {
+            background: yellow;
+        }
+        .box {
+            border: 1px solid black;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- id is unique, used once -->
+    <h1 id="main">id vs class</h1>
+
+    <!-- class can repeat -->
+    <p class="note">id is unique. use it once.</p>
+    <p class="note">class can be used again and again.</p>
+
+    <hr>
+
+    <h2>Block vs Inline</h2>
+
+    <!-- div is block element, takes full width, starts new line -->
+    <div class="box">div one (block)</div>
+    <div class="box">div two (block)</div>
+
+    <!-- span is inline, stays in same line -->
+    <p>Inline example: <span style="color:red">red span</span> stays in the line.</p>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!--
+Topic Covered: Box Model
+Concepts Practiced: content, padding, border, margin, box-sizing
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Box Model</title>
+    <style>
+        /* every element is a box: content + padding + border + margin */
+        .box {
+            width: 200px;
+            padding: 20px;        /* space inside, around content */
+            border: 5px solid red;/* the border line */
+            margin: 30px;         /* space outside the box */
+            background: lightblue;
+        }
+
+        /* box-sizing border-box keeps width fixed including padding+border */
+        .box2 {
+            width: 200px;
+            padding: 20px;
+            border: 5px solid green;
+            box-sizing: border-box;
+            background: lightgreen;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Box Model</h1>
+
+    <div class="box">normal box (width grows with padding)</div>
+    <div class="box2">border-box (width stays 200px)</div>
+
+    <!-- tip: open devtools (F12) to see the box model diagram -->
+
+</body>
+</html>

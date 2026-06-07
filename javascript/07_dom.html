@@ -1,0 +1,46 @@
+<!--
+Topic Covered: DOM
+Concepts Practiced: getElementById, querySelector, innerText, innerHTML, changing style, creating element
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Practice</title>
+</head>
+<body>
+
+    <h1 id="title">DOM Manipulation</h1>
+    <p class="msg">old text</p>
+    <ul id="list">
+        <li>one</li>
+    </ul>
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="addItem()">Add List Item</button>
+
+    <script>
+        // select by id
+        let title = document.getElementById("title");
+
+        // select using css selector
+        let msg = document.querySelector(".msg");
+
+        function changeText() {
+            // change the text
+            msg.innerText = "new text changed by js";
+            // change style
+            title.style.color = "blue";
+        }
+
+        function addItem() {
+            // create a new element
+            let li = document.createElement("li");
+            li.innerText = "new item";
+            // add it inside the ul
+            document.getElementById("list").appendChild(li);
+        }
+    </script>
+
+</body>
+</html>

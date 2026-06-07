@@ -1,0 +1,42 @@
+<!--
+Topic Covered: Utilities
+Concepts Practiced: spacing (m,p), text utilities, background colors, flex utilities, borders, shadow
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Utilities</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+
+    <h1>Utility Classes</h1>
+
+    <!-- spacing: m=margin p=padding, t/b/s/e = side, 0-5 = size -->
+    <div class="bg-light p-3 mb-3">p-3 padding and mb-3 margin bottom</div>
+
+    <!-- text utilities -->
+    <p class="text-center text-primary">center primary text</p>
+    <p class="text-end fw-bold">right aligned bold text</p>
+    <p class="text-uppercase">this becomes uppercase</p>
+
+    <!-- background colors -->
+    <div class="bg-success text-white p-2 mb-2">success bg</div>
+    <div class="bg-warning p-2 mb-2">warning bg</div>
+
+    <!-- flex utilities -->
+    <div class="d-flex justify-content-between bg-light p-2 mb-2">
+        <span>left</span>
+        <span>right</span>
+    </div>
+
+    <!-- border and shadow -->
+    <div class="border border-dark rounded shadow p-3">box with border, rounded, shadow</div>
+
+</div>
+</body>
+</html>

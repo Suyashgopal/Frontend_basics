@@ -1,0 +1,55 @@
+<!--
+Topic Covered: jQuery DOM
+Concepts Practiced: append, prepend, remove, addClass/removeClass, val(), fade/slide effects
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery DOM</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        .highlight { background: yellow; }
+    </style>
+</head>
+<body>
+
+    <h1>jQuery DOM Manipulation</h1>
+
+    <input type="text" id="task" placeholder="enter task">
+    <button id="add">Add Task</button>
+    <ul id="list">
+        <li>sample task</li>
+    </ul>
+    <button id="clear">Clear All</button>
+    <button id="mark">Highlight First</button>
+
+    <script>
+        $(document).ready(function () {
+
+            // add new li from input value
+            $("#add").click(function () {
+                let val = $("#task").val();  // get input value
+                if (val != "") {
+                    // append adds at end
+                    $("#list").append("<li>" + val + "</li>");
+                    $("#task").val("");  // clear input
+                }
+            });
+
+            // remove all items
+            $("#clear").click(function () {
+                $("#list").empty();
+            });
+
+            // add a class to first item
+            $("#mark").click(function () {
+                $("#list li:first").addClass("highlight");
+            });
+
+        });
+    </script>
+
+</body>
+</html>

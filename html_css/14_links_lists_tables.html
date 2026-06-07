@@ -1,0 +1,75 @@
+<!--
+Topic Covered: Links + Lists + Tables
+Concepts Practiced: styling link states, ul/ol list-style, table border, padding, striped rows
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Links Lists Tables</title>
+    <style>
+        /* link states - LoVe HAte order */
+        a:link { color: blue; }
+        a:visited { color: purple; }
+        a:hover { color: red; }
+
+        /* list styles */
+        ul { list-style-type: square; }
+        ol { list-style-type: upper-roman; }
+
+        /* table styling */
+        table {
+            border-collapse: collapse;  /* merge borders */
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        /* every even row gets a color (striped table) */
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Links, Lists and Tables</h1>
+
+    <a href="#">Sample Link (hover me)</a>
+
+    <h3>Shopping list (ul)</h3>
+    <ul>
+        <li>Milk</li>
+        <li>Bread</li>
+    </ul>
+
+    <h3>Steps (ol)</h3>
+    <ol>
+        <li>Open editor</li>
+        <li>Write code</li>
+    </ol>
+
+    <h3>Student marks table</h3>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+        <tr>
+            <td>Amit</td>
+            <td>Maths</td>
+            <td>85</td>
+        </tr>
+        <tr>
+            <td>Riya</td>
+            <td>Science</td>
+            <td>90</td>
+        </tr>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!--
+Topic Covered: CSS Introduction + Adding CSS + Types of CSS
+Concepts Practiced: inline css, internal css, external css, what is css and why we use it
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Types of CSS</title>
+
+    <!-- 2) INTERNAL css - written in head inside style tag -->
+    <style>
+        h1 {
+            color: green;
+        }
+        .box {
+            border: 2px solid blue;
+            padding: 10px;
+        }
+    </style>
+
+    <!-- 3) EXTERNAL css - linked from another file (style.css) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Three ways to add CSS</h1>
+
+    <!-- 1) INLINE css - written inside the tag using style attribute -->
+    <p style="color:red; font-size:18px">This uses inline css.</p>
+
+    <p class="box">This box uses internal css.</p>
+
+    <p class="external-demo">This line is styled by external style.css</p>
+
+    <!-- order of priority: inline > internal/external (later one wins) -->
+
+</body>
+</html>

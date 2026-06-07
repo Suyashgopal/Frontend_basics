@@ -1,0 +1,45 @@
+<!--
+Topic Covered: Events (JS)
+Concepts Practiced: addEventListener, click, mouseover, keyup, event object, this
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Events</title>
+</head>
+<body>
+
+    <h1>Events with addEventListener</h1>
+
+    <button id="btn">Click Me</button>
+    <p id="out"></p>
+
+    <input type="text" id="box" placeholder="type something">
+    <p id="typed"></p>
+
+    <script>
+        let btn = document.getElementById("btn");
+        let out = document.getElementById("out");
+
+        // better way than onclick - addEventListener
+        btn.addEventListener("click", function () {
+            out.innerText = "button was clicked";
+        });
+
+        // mouseover event
+        btn.addEventListener("mouseover", function () {
+            btn.style.background = "yellow";
+        });
+
+        // keyup event with event object
+        let box = document.getElementById("box");
+        box.addEventListener("keyup", function (e) {
+            // e is the event object
+            document.getElementById("typed").innerText = "you typed: " + e.target.value;
+        });
+    </script>
+
+</body>
+</html>

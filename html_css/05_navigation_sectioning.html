@@ -1,0 +1,54 @@
+<!--
+Topic Covered: Navigation + Sectioning
+Concepts Practiced: nav, header, footer, section, article, aside, main semantic tags
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Semantic Layout</title>
+    <style>
+        header, footer { background:#ddd; padding:10px; }
+        nav a { margin-right:10px; }
+        section { border:1px solid gray; padding:8px; margin-top:10px; }
+        aside { background:#f0f0f0; padding:8px; }
+    </style>
+</head>
+<body>
+
+    <!-- header usually has logo + nav -->
+    <header>
+        <h1>My Blog</h1>
+        <!-- nav holds the menu links -->
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- main is the main content area -->
+    <main>
+        <!-- section groups related content -->
+        <section id="home">
+            <h2>Latest Post</h2>
+            <!-- article is a self contained piece -->
+            <article>
+                <h3>Learning HTML5</h3>
+                <p>Semantic tags make the page easier to read.</p>
+            </article>
+        </section>
+
+        <!-- aside is side content like ads or links -->
+        <aside>
+            <p>About: this is a sidebar.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>Copyright 2026</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!--
+Topic Covered: Web SQL
+Concepts Practiced: openDatabase, transaction, executeSql, create table + insert + select
+NOTE: Web SQL is deprecated and only works in some old chrome/safari versions.
+      It is here just for learning the syllabus topic.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web SQL Demo</title>
+</head>
+<body>
+
+    <h1>Web SQL (old feature)</h1>
+    <p id="out">check console for output</p>
+
+    <script>
+        // open or create a database
+        // params: name, version, description, size
+        if (window.openDatabase) {
+            var db = openDatabase("mydb", "1.0", "test db", 2 * 1024 * 1024);
+
+            // transaction runs sql commands
+            db.transaction(function (tx) {
+                // create table if not there
+                tx.executeSql("CREATE TABLE IF NOT EXISTS users (id, name)");
+                // insert some rows
+                tx.executeSql("INSERT INTO users (id, name) VALUES (1, 'amit')");
+                tx.executeSql("INSERT INTO users (id, name) VALUES (2, 'riya')");
+            });
+
+            // read the data back
+            db.transaction(function (tx) {
+                tx.executeSql("SELECT * FROM users", [], function (tx, res) {
+                    var len = res.rows.length;
+                    var txt = "";
+                    for (var i = 0; i < len; i++) {
+                        txt += res.rows.item(i).name + " ";
+                    }
+                    document.getElementById("out").innerText = "Names: " + txt;
+                });
+            });
+        } else {
+            document.getElementById("out").innerText = "Web SQL not supported in this browser";
+        }
+    </script>
+
+</body>
+</html>

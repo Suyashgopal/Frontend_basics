@@ -1,0 +1,52 @@
+<!--
+Topic Covered: Working with Forms (JS)
+Concepts Practiced: reading input values, preventDefault, simple validation, showing error message
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Handling</title>
+</head>
+<body>
+
+    <h1>Login Form</h1>
+
+    <form id="loginForm">
+        <input type="text" id="user" placeholder="username"><br><br>
+        <input type="password" id="pass" placeholder="password"><br><br>
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="error" style="color:red"></p>
+    <p id="ok" style="color:green"></p>
+
+    <script>
+        let form = document.getElementById("loginForm");
+
+        form.addEventListener("submit", function (e) {
+            // stop the page from reloading on submit
+            e.preventDefault();
+
+            let user = document.getElementById("user").value;
+            let pass = document.getElementById("pass").value;
+
+            let err = document.getElementById("error");
+            let ok = document.getElementById("ok");
+            err.innerText = "";
+            ok.innerText = "";
+
+            // simple validation
+            if (user == "" || pass == "") {
+                err.innerText = "please fill all fields";
+            } else if (pass.length < 6) {
+                err.innerText = "password must be 6+ chars";
+            } else {
+                ok.innerText = "login success for " + user;
+            }
+        });
+    </script>
+
+</body>
+</html>

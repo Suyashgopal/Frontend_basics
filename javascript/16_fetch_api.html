@@ -1,0 +1,53 @@
+<!--
+Topic Covered: Fetch API
+Concepts Practiced: fetch(), .json(), then/catch, also async/await version, real public API
+Uses jsonplaceholder free fake API.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fetch API</title>
+</head>
+<body>
+
+    <h1>Fetch API Demo</h1>
+    <button onclick="loadUsers()">Load Users</button>
+    <button onclick="loadAsync()">Load with async</button>
+    <ul id="list"></ul>
+
+    <script>
+        // fetch returns a promise
+        function loadUsers() {
+            fetch("https://jsonplaceholder.typicode.com/users")
+                .then(res => res.json())   // convert response to json
+                .then(data => {
+                    let list = document.getElementById("list");
+                    list.innerHTML = "";
+                    // data is an array of users
+                    data.forEach(u => {
+                        let li = document.createElement("li");
+                        li.innerText = u.name + " - " + u.email;
+                        list.appendChild(li);
+                    });
+                })
+                .catch(err => console.log("error: " + err));
+        }
+
+        // same thing using async await
+        async function loadAsync() {
+            let res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=5");
+            let data = await res.json();
+            let list = document.getElementById("list");
+            list.innerHTML = "";
+            data.forEach(p => {
+                let li = document.createElement("li");
+                li.innerText = p.title;
+                list.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>
